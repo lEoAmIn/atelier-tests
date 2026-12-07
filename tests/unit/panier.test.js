@@ -36,4 +36,11 @@ test('ignore une ligne dont la quantité est 0', () => {
     // Assert
     expect(resultat).toBe(10);
 });
+test('refuse un prix négatif', () => {
+    // Arrange
+    const items = [{ prix: -5, qte: 1 }];
+
+    // Act + Assert
+    expect(() => total(items)).toThrow('Prix négatif');
+});
 });
